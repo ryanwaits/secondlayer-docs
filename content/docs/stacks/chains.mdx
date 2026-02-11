@@ -1,0 +1,71 @@
+---
+title: Chains
+description: Chain definitions for Stacks networks
+---
+
+# Chains
+
+Secondlayer includes built-in chain definitions for all Stacks networks.
+
+## Built-in Chains
+
+### `mainnet`
+
+Production Stacks network:
+
+```ts
+import { mainnet } from "@secondlayer/stacks";
+
+console.log(mainnet.id); // 1
+console.log(mainnet.name); // "Stacks Mainnet"
+```
+
+### `testnet`
+
+Public test network:
+
+```ts
+import { testnet } from "@secondlayer/stacks";
+```
+
+### `devnet`
+
+Local development network (runs via clarinet or stacks-node):
+
+```ts
+import { devnet } from "@secondlayer/stacks";
+```
+
+### `mocknet`
+
+In-memory mock network for unit testing:
+
+```ts
+import { mocknet } from "@secondlayer/stacks";
+```
+
+## Custom Chains
+
+Use `defineChain` to create custom chain configurations:
+
+```ts
+import { defineChain } from "@secondlayer/stacks";
+import type { StacksChain } from "@secondlayer/stacks";
+
+const myChain: StacksChain = defineChain({
+  id: 999,
+  name: "My Custom Network",
+  rpcUrls: {
+    default: { http: ["https://my-node.example.com"] },
+  },
+});
+```
+
+The `StacksChain` type includes:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `id` | `number` | Unique chain identifier |
+| `name` | `string` | Human-readable chain name |
+| `rpcUrls` | `object` | RPC endpoint configuration |
+| `blockExplorers` | `object` | Block explorer URLs (optional) |

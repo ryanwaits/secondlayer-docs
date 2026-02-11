@@ -1,0 +1,110 @@
+---
+title: Utilities
+description: Helper functions for Stacks addresses, STX formatting, and constants
+---
+
+# Utilities
+
+Common helpers for working with Stacks addresses and STX amounts.
+
+## STX Formatting
+
+### `formatStx`
+
+Convert microSTX (integer) to human-readable STX string:
+
+```ts
+import { formatStx } from "@secondlayer/stacks";
+
+formatStx(1000000n); // "1.000000"
+formatStx(1500000n); // "1.500000"
+```
+
+### `parseStx`
+
+Convert STX string to microSTX:
+
+```ts
+import { parseStx } from "@secondlayer/stacks";
+
+parseStx("1.5"); // 1500000n
+parseStx("100"); // 100000000n
+```
+
+### `MICROSTX_PER_STX`
+
+The conversion factor between STX and microSTX:
+
+```ts
+import { MICROSTX_PER_STX } from "@secondlayer/stacks";
+
+console.log(MICROSTX_PER_STX); // 1000000
+```
+
+## Address Utilities
+
+### `isValidAddress`
+
+Check if a string is a valid Stacks address:
+
+```ts
+import { isValidAddress } from "@secondlayer/stacks";
+
+isValidAddress("SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7"); // true
+isValidAddress("invalid"); // false
+```
+
+### `isAddressEqual`
+
+Compare two Stacks addresses (case-insensitive):
+
+```ts
+import { isAddressEqual } from "@secondlayer/stacks";
+
+isAddressEqual(
+  "SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7",
+  "sp2j6zy48gv1ez5v2v5rb9mp66sw86pykknrv9ej7"
+); // true
+```
+
+### `getContractAddress`
+
+Extract the address portion from a contract identifier:
+
+```ts
+import { getContractAddress } from "@secondlayer/stacks";
+
+getContractAddress("SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.my-contract");
+// "SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7"
+```
+
+## Constants
+
+### `ZERO_ADDRESS`
+
+The zero address for mainnet:
+
+```ts
+import { ZERO_ADDRESS } from "@secondlayer/stacks";
+// "SP000000000000000000002Q6VF78"
+```
+
+### `TESTNET_ZERO_ADDRESS`
+
+The zero address for testnet:
+
+```ts
+import { TESTNET_ZERO_ADDRESS } from "@secondlayer/stacks";
+// "ST000000000000000000002AMW42H"
+```
+
+### `AddressVersion`
+
+Enum for address version bytes:
+
+```ts
+import { AddressVersion } from "@secondlayer/stacks";
+
+AddressVersion.MainnetSingleSig; // 22
+AddressVersion.TestnetSingleSig; // 26
+```

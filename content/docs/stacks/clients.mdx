@@ -1,0 +1,88 @@
+---
+title: Clients
+description: Create and configure Stacks blockchain clients
+---
+
+# Clients
+
+Secondlayer provides a viem-style client architecture for interacting with the Stacks blockchain.
+
+## Public Client
+
+The `createPublicClient` function creates a read-only client for querying blockchain state.
+
+```ts
+import { createPublicClient, http, mainnet } from "@secondlayer/stacks";
+
+const client = createPublicClient({
+  chain: mainnet,
+  transport: http("https://api.mainnet.hiro.so"),
+});
+```
+
+### Configuration
+
+The `PublicClientConfig` type accepts:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `chain` | `StacksChain` | The chain to connect to (`mainnet`, `testnet`, `devnet`) |
+| `transport` | `Transport` | The transport layer (`http()`, `webSocket()`, `custom()`) |
+
+## Wallet Client
+
+The `createWalletClient` function creates a client that can sign and broadcast transactions.
+
+```ts
+import { createWalletClient, http, testnet } from "@secondlayer/stacks";
+
+const wallet = createWalletClient({
+  chain: testnet,
+  transport: http(),
+  account: myAccount,
+});
+```
+
+### Configuration
+
+The `WalletClientConfig` extends `PublicClientConfig` with:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `account` | `Account` | The account for signing transactions |
+
+## MultiSig Client
+
+For multi-signature operations, use `createMultiSigClient`:
+
+```ts
+import { createMultiSigClient, http, mainnet } from "@secondlayer/stacks";
+
+const multisig = createMultiSigClient({
+  chain: mainnet,
+  transport: http(),
+  signers: [signer1, signer2],
+  requiredSignatures: 2,
+});
+```
+
+## Actions
+
+Clients support composable action extensions:
+
+```ts
+import { createClient, publicActions, walletActions, http, mainnet } from "@secondlayer/stacks";
+
+const client = createClient({
+  chain: mainnet,
+  transport: http(),
+})
+  .extend(publicActions)
+  .extend(walletActions);
+```
+
+### Available Actions
+
+- **`publicActions`** — Read-only blockchain queries (balances, contract calls, block info)
+- **`walletActions`** — Transaction signing and broadcasting
+- **`multisigActions`** — Multi-signature transaction coordination

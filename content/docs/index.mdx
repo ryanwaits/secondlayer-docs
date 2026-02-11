@@ -1,13 +1,29 @@
 ---
-title: Hello World
-description: Your first document
+title: Secondlayer Documentation
+description: Build type-safe Stacks blockchain applications with secondlayer
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+# Secondlayer
 
-## What is Next?
+Secondlayer provides a viem-style SDK for building applications on the Stacks blockchain.
 
-<Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
-</Cards>
+## Quick Start
+
+```bash
+bun add @secondlayer/stacks
+```
+
+```ts
+import { createPublicClient, http, mainnet } from "@secondlayer/stacks";
+
+const client = createPublicClient({
+  chain: mainnet,
+  transport: http(),
+});
+```
+
+## Packages
+
+- **@secondlayer/stacks** — Core SDK with clients, transports, and utilities
+- **@secondlayer/cli** — Code generation for Clarity smart contracts
+- **@secondlayer/sdk** — HTTP client for the Secondlayer Streams API

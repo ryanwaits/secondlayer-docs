@@ -1,0 +1,4 @@
+{
+  "title": "Stacks SDK",
+  "pages": ["clients", "transports", "chains", "utilities"]
+}

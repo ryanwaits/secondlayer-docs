@@ -1,0 +1,74 @@
+---
+title: Transports
+description: Configure network transports for Stacks clients
+---
+
+# Transports
+
+Transports define how clients communicate with Stacks nodes.
+
+## HTTP Transport
+
+The most common transport. Use `http()` for JSON-RPC over HTTP:
+
+```ts
+import { createPublicClient, http, mainnet } from "@secondlayer/stacks";
+
+const client = createPublicClient({
+  chain: mainnet,
+  transport: http("https://api.mainnet.hiro.so"),
+});
+```
+
+Pass no argument to use the chain's default RPC URL.
+
+## WebSocket Transport
+
+Use `webSocket()` for real-time subscriptions:
+
+```ts
+import { createPublicClient, webSocket, mainnet } from "@secondlayer/stacks";
+import type { WebSocketTransportConfig } from "@secondlayer/stacks";
+
+const config: WebSocketTransportConfig = {
+  reconnect: true,
+  retryCount: 5,
+};
+
+const client = createPublicClient({
+  chain: mainnet,
+  transport: webSocket("wss://api.mainnet.hiro.so", config),
+});
+```
+
+## Custom Transport
+
+Build your own transport with `custom()`:
+
+```ts
+import { custom } from "@secondlayer/stacks";
+import type { RequestFn } from "@secondlayer/stacks";
+
+const myTransport: RequestFn = async (method, params) => {
+  // Custom implementation
+};
+
+const transport = custom(myTransport);
+```
+
+## Fallback Transport
+
+Use `fallback()` to chain multiple transports with automatic failover:
+
+```ts
+import { createPublicClient, http, fallback, mainnet } from "@secondlayer/stacks";
+
+const client = createPublicClient({
+  chain: mainnet,
+  transport: fallback([
+    http("https://primary-rpc.example.com"),
+    http("https://backup-rpc.example.com"),
+    http(), // chain default as last resort
+  ]),
+});
+```
